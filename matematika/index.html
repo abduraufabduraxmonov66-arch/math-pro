@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATEMATIKA PRO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#" data-page="home">MATEMATIKA <span>PRO</span></a>
+    <nav>
+      <button data-page="home">Bosh sahifa</button>
+      <button data-page="tests">Testlar</button>
+      <button data-page="formulas">Formulalar</button>
+      <button data-page="account">Kabinet</button>
+      <button data-page="admin">Admin</button>
+    </nav>
+    <div class="header-actions">
+      <button id="themeBtn" class="small-btn">🌙</button>
+      <button id="loginBtn" class="primary-btn">Kirish</button>
+      <button id="logoutBtn" class="small-btn hidden">Chiqish</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <p class="tag">BILIM — KELAJAK KALITI</p>
+          <h1>Matematikani <span>oson</span> o‘rganing!</h1>
+          <p>Matematika PRO orqali bilimlaringizni oshiring, formulalarni o‘rganing va testlarni bajaring.</p>
+          <button class="primary-btn" data-page="tests">Test boshlash</button>
+        </div>
+        <div class="math-art">∑ π √x<br> a² + b² = c²</div>
+      </div>
+
+      <h2 class="section-title">Sayt imkoniyatlari</h2>
+      <div class="cards">
+        <article class="card"><div class="card-icon">📚</div><h3>Darslar</h3><p>Matematika mavzularini o‘rganing.</p></article>
+        <article class="card"><div class="card-icon">📝</div><h3>Testlar</h3><p>Bilimingizni savollar orqali sinang.</p></article>
+        <article class="card"><div class="card-icon">📐</div><h3>Formulalar</h3><p>Kerakli formulalarni tez toping.</p></article>
+      </div>
+    </section>
+
+    <section id="tests" class="page">
+      <h2 class="section-title">Matematika testlari</h2>
+      <div id="levelBox" class="panel">
+        <p>Test darajasini tanlang:</p>
+        <div class="level-buttons">
+          <button class="level-btn" data-level="easy">Oson</button>
+          <button class="level-btn" data-level="medium">O‘rta</button>
+          <button class="level-btn" data-level="hard">Qiyin</button>
+        </div>
+      </div>
+
+      <div id="quizBox" class="panel hidden">
+        <div class="quiz-top">
+          <span id="questionNumber">Savol 1/10</span>
+          <span id="quizScore">Ball: 0</span>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <h3 id="question">Savol</h3>
+        <div id="answers" class="answers"></div>
+        <p id="answerResult"></p>
+        <button id="nextBtn" class="primary-btn" disabled>Keyingi savol</button>
+      </div>
+
+      <div id="finishBox" class="panel hidden">
+        <h2>Test yakunlandi!</h2>
+        <p id="finalScore"></p>
+        <p id="finalMessage"></p>
+        <button id="retryBtn" class="primary-btn">Yana test ishlash</button>
+      </div>
+    </section>
+
+    <section id="formulas" class="page">
+      <h2 class="section-title">Matematika formulalari</h2>
+      <div class="cards">
+        <article class="card"><h3>Kvadrat yuzi</h3><p class="formula">S = a × a</p></article>
+        <article class="card"><h3>To‘g‘ri to‘rtburchak</h3><p class="formula">S = a × b</p></article>
+        <article class="card"><h3>Uchburchak yuzi</h3><p class="formula">S = (a × h) / 2</p></article>
+        <article class="card"><h3>Doira yuzi</h3><p class="formula">S = π × r²</p></article>
+        <article class="card"><h3>Tezlik</h3><p class="formula">v = s / t</p></article>
+        <article class="card"><h3>Foiz</h3><p class="formula">a × p / 100</p></article>
+      </div>
+    </section>
+
+    <section id="account" class="page">
+      <h2 class="section-title">Shaxsiy kabinet</h2>
+      <div class="panel">
+        <h3 id="accountName">Mehmon</h3>
+        <p id="accountEmail">Saytdan foydalanish uchun tizimga kiring.</p>
+        <p id="accountBest">Eng yaxshi test natijasi: 0/10</p>
+      </div>
+      <div class="panel">
+        <h3>Sozlamalar</h3>
+        <label class="setting-row">
+          <span>Tungi rejim</span>
+          <input type="checkbox" id="darkToggle">
+        </label>
+      </div>
+    </section>
+
+    <section id="admin" class="page">
+      <h2 class="section-title">Admin panel</h2>
+      <div id="adminLogin" class="panel">
+        <p>Admin ma’lumotlarini kiriting:</p>
+        <input id="adminEmail" type="email" placeholder="Admin email">
+        <input id="adminPassword" type="password" placeholder="Parol">
+        <button id="adminLoginBtn" class="primary-btn">Admin sifatida kirish</button>
+        <p id="adminMessage"></p>
+      </div>
+      <div id="adminPanel" class="panel hidden">
+        <h3>Foydalanuvchilar</h3>
+        <div id="userList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn">✕</button>
+      <h2 id="authTitle">Tizimga kirish</h2>
+      <input id="authName" class="hidden" type="text" placeholder="Ismingiz">
+      <input id="authEmail" type="email" placeholder="Email manzilingiz">
+      <input id="authPassword" type="password" placeholder="Parol">
+      <button id="authSubmit" class="primary-btn">Kirish</button>
+      <p id="authMessage"></p>
+      <p id="switchAuth">Hisobingiz yo‘qmi? <a href="#" id="switchAuthLink">Ro‘yxatdan o‘tish</a></p>
+    </div>
+  </div>
+
+  <footer>© 2026 MATEMATIKA PRO — Bilim sari olg‘a!</footer>
+  <script src="script.js"></script>
+</body>
+</html>
+
+                     
+   
